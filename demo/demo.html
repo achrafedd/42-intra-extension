@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intra 42 Themes — preview</title>
+    <link rel="stylesheet" href="../src/base.css" />
+    <style>
+      /* Layout-only styling. All colors come from the theme variables. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 14px;
+      }
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 76px;
+        padding: 16px 0;
+        z-index: 10;
+      }
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: var(--i42-primary);
+        color: var(--i42-primary-fg);
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+      }
+      .nav-item {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        color: var(--i42-muted);
+        font-size: 17px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .nav-item.active {
+        background: var(--i42-hover);
+        color: var(--i42-primary);
+      }
+      .shell {
+        flex: 1;
+        margin-left: 76px;
+        min-width: 0;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 64px;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--i42-border);
+      }
+      .search {
+        flex: 1;
+        max-width: 420px;
+        padding: 9px 12px;
+        border: 1px solid var(--i42-border);
+        border-radius: 9px;
+        font: inherit;
+        outline: none;
+      }
+      .topbar .spacer {
+        flex: 1;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--i42-primary);
+        color: var(--i42-primary-fg);
+        font-weight: 700;
+        font-size: 12px;
+      }
+      main {
+        padding: 24px;
+        min-height: calc(100vh - 64px);
+      }
+      .page-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .page-head h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: -0.3px;
+      }
+      .page-head p {
+        margin: 4px 0 0;
+        font-size: 13px;
+      }
+      .themes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .theme-btn {
+        padding: 6px 10px;
+        border: 1px solid var(--i42-border);
+        border-radius: 999px;
+        background: var(--i42-surface);
+        color: var(--i42-muted);
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .theme-btn.active {
+        border-color: var(--i42-primary);
+        color: var(--i42-primary);
+        background: var(--i42-hover);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      @media (max-width: 980px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        border: 1px solid var(--i42-border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .card h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .card .sub {
+        margin: 0 0 14px;
+        font-size: 12.5px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-top: 1px solid var(--i42-border);
+      }
+      .row:first-of-type {
+        border-top: 0;
+      }
+      .row .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .row .title {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .row .meta {
+        font-size: 12px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .badge.ok {
+        background: var(--i42-success);
+        color: #fff;
+      }
+      .badge.warn {
+        background: var(--i42-warning);
+        color: #1a1200;
+      }
+      .badge.err {
+        background: var(--i42-danger);
+        color: #fff;
+      }
+      .bar {
+        height: 7px;
+        border-radius: 4px;
+        background: var(--i42-border);
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: var(--i42-primary);
+      }
+      .stats {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .stat {
+        flex: 1;
+        padding: 12px;
+        border-radius: 10px;
+        background: var(--i42-surface-2);
+      }
+      .stat b {
+        display: block;
+        font-size: 20px;
+      }
+      .stat span {
+        font-size: 11px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        margin-bottom: 5px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid var(--i42-border);
+        border-radius: 8px;
+        font: inherit;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 64px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .btn {
+        padding: 8px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--i42-primary);
+        color: var(--i42-primary-fg);
+      }
+      .btn.ghost {
+        background: var(--i42-surface-2);
+        border-color: var(--i42-border);
+        color: var(--i42-text);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      th,
+      td {
+        padding: 9px 8px;
+        text-align: left;
+        border-bottom: 1px solid var(--i42-border);
+      }
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      code {
+        padding: 2px 5px;
+        border-radius: 5px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 12px;
+      }
+      pre {
+        margin: 16px 0 0;
+        padding: 14px;
+        border-radius: 10px;
+        overflow: auto;
+        border: 1px solid var(--i42-border);
+      }
+      pre code {
+        padding: 0;
+      }
+      .footer-note {
+        margin-top: 18px;
+        font-size: 11.5px;
+      }
+      .theme-bar {
+        padding: 12px 24px;
+        border-bottom: 1px solid var(--i42-border);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .theme-bar span {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+      }
+      .theme-bar select {
+        width: auto;
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+      .projects {
+        display: grid;
+        gap: 8px;
+      }
+      .project-row {
+        border-radius: 10px;
+      }
+      /* Demo-only preview of the injected bottom dock. */
+      html[data-i42-sidebar="bottom"] .sidebar {
+        top: auto;
+        bottom: 14px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 6px;
+        width: min(680px, calc(100vw - 28px));
+        height: 62px;
+        min-height: 62px;
+        padding: 7px 12px;
+        border: 1px solid var(--i42-primary);
+        border-radius: 18px;
+        box-shadow:
+          0 0 0 1px var(--i42-primary),
+          0 18px 48px rgba(0, 0, 0, 0.55),
+          0 0 26px var(--i42-primary);
+        backdrop-filter: blur(12px);
+      }
+      html[data-i42-sidebar="bottom"] .sidebar .nav-item {
+        width: 44px;
+        height: 44px;
+      }
+      html[data-i42-sidebar="bottom"] .sidebar .logo {
+        margin-bottom: 0;
+      }
+      html[data-i42-sidebar="bottom"] .shell {
+        margin-left: 0;
+      }
+      html[data-i42-sidebar="bottom"] body {
+        padding-bottom: 96px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar bg-[#4E5566] fixed top-0 flex flex-col items-center">
+        <div class="logo">42</div>
+        <a class="nav-item active" href="#" title="Home">⌂</a>
+        <a class="nav-item" href="#" title="Projects">▣</a>
+        <a class="nav-item" href="#" title="Users">◉</a>
+        <a class="nav-item" href="#" title="Coalitions">✦</a>
+        <a class="nav-item" href="#" title="Calendar">▦</a>
+        <a class="nav-item" href="#" title="Settings">⚙</a>
+      </aside>
+
+      <div class="shell">
+        <header class="topbar bg-white border-b border-neutral-200">
+          <input class="search" type="search" placeholder="Search users, projects…" />
+          <span class="spacer"></span>
+          <span class="text-zinc-500">🔔</span>
+          <div class="avatar">AE</div>
+        </header>
+
+        <div class="theme-bar bg-white border-b border-neutral-200">
+          <span class="text-zinc-500">Preview</span>
+          <div class="themes" id="themes"></div>
+          <span class="text-zinc-500">Layout</span>
+          <select id="demo-edges" aria-label="Corner style">
+            <option value="round">Round</option>
+            <option value="square">Square</option>
+          </select>
+          <span class="text-zinc-500">Nav: left sidebar</span>
+        </div>
+
+        <main class="min-h-screen bg-zinc-50">
+          <div class="page-head">
+            <div>
+              <h1 class="text-black">Good evening, aeddiba</h1>
+              <p class="text-zinc-500">
+                Coalition Pyxis · Rank 12 · 1 240 points this week
+              </p>
+            </div>
+            <span class="badge ok">Available</span>
+          </div>
+
+          <div class="grid">
+            <section class="card bg-white">
+              <h2 class="text-zinc-900">Projects</h2>
+              <p class="sub text-zinc-500">
+                Current modules and their validation status.
+              </p>
+
+              <div class="projects project-list">
+                <div class="row project-row project-card">
+                  <div class="grow">
+                    <div class="title text-black">ft_transcendence</div>
+                    <div class="meta text-zinc-500">1200 XP · Group · Hard</div>
+                  </div>
+                  <span class="badge ok">Validated</span>
+                  <button class="btn primary" type="button">Register</button>
+                  <a class="subject" href="https://projects.intra.42.fr/projects/ft_transcendence">Subject</a>
+                </div>
+                <div class="row project-row project-card">
+                  <div class="grow">
+                    <div class="title text-black">Inception</div>
+                    <div class="meta text-zinc-500">420 XP · 3 days · Medium</div>
+                  </div>
+                  <span class="badge warn">In progress</span>
+                  <button class="btn primary" type="button">Register</button>
+                  <a class="subject" href="https://projects.intra.42.fr/projects/inception">Subject</a>
+                </div>
+                <div class="row project-row project-card">
+                  <div class="grow">
+                    <div class="title text-black">Exam Rank 05</div>
+                    <div class="meta text-zinc-500">800 XP · Solo · Advanced</div>
+                  </div>
+                  <span class="badge err">Failed</span>
+                  <button class="btn primary" type="button">Register</button>
+                  <a class="subject" href="https://projects.intra.42.fr/projects/exam-rank-05">Subject</a>
+                </div>
+                <div class="row project-row project-card">
+                  <div class="grow">
+                    <a class="title text-black" href="https://projects.intra.42.fr/projects/libft">Libft</a>
+                    <div class="meta text-zinc-500">90% · 2 days ago</div>
+                  </div>
+                  <a class="subject" href="https://projects.intra.42.fr/projects/libft">Quest details</a>
+                </div>
+              </div>
+
+              <div class="buttons">
+                <button class="btn primary">Start evaluation</button>
+                <button class="btn ghost">View all</button>
+                <button class="btn btn-default">Default</button>
+              </div>
+            </section>
+
+            <section class="card bg-white">
+              <h2 class="text-zinc-900">Coalition</h2>
+              <p class="sub text-zinc-500">Weekly score distribution.</p>
+
+              <div class="stats">
+                <div class="stat">
+                  <b class="text-black">1 240</b>
+                  <span class="text-zinc-500">Points</span>
+                </div>
+                <div class="stat">
+                  <b class="text-black">#12</b>
+                  <span class="text-zinc-500">Rank</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="grow">
+                  <div class="meta text-zinc-500">Pyxis</div>
+                  <div class="bar"><span style="width: 82%"></span></div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="grow">
+                  <div class="meta text-zinc-500">Vela</div>
+                  <div class="bar"><span style="width: 64%"></span></div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="grow">
+                  <div class="meta text-zinc-500">Cetus</div>
+                  <div class="bar"><span style="width: 41%"></span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card bg-white">
+              <h2 class="text-zinc-900">Settings</h2>
+              <p class="sub text-zinc-500">
+                Inputs, selects and placeholders keep their contrast.
+              </p>
+              <div class="form-grid">
+                <div>
+                  <label class="text-zinc-600">Login</label>
+                  <input class="form-control" value="aeddiba" />
+                </div>
+                <div>
+                  <label class="text-zinc-600">Campus</label>
+                  <select class="form-control">
+                    <option>1337 Rabat</option>
+                    <option>42 Paris</option>
+                  </select>
+                </div>
+                <div class="full">
+                  <label class="text-zinc-600">Bio</label>
+                  <textarea placeholder="Tell us something…">42 student, building things.</textarea>
+                </div>
+              </div>
+              <div class="buttons">
+                <button class="btn primary">Save changes</button>
+                <button class="btn ghost">Cancel</button>
+              </div>
+            </section>
+
+            <section class="card bg-white">
+              <h2 class="text-zinc-900">Logtime</h2>
+              <p class="sub text-zinc-500">Last sessions.</p>
+              <table class="table-striped">
+                <thead>
+                  <tr>
+                    <th class="text-zinc-500">Date</th>
+                    <th class="text-zinc-500">Duration</th>
+                    <th class="text-zinc-500">Host</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nov 28</td>
+                    <td>6h 12m</td>
+                    <td>c1r4p3</td>
+                  </tr>
+                  <tr>
+                    <td>Nov 27</td>
+                    <td>4h 40m</td>
+                    <td>c1r4p7</td>
+                  </tr>
+                  <tr>
+                    <td>Nov 26</td>
+                    <td>7h 05m</td>
+                    <td>c2r1p2</td>
+                  </tr>
+                </tbody>
+              </table>
+              <pre><code>curl -H "Authorization: Bearer $TOKEN" \
+  https://api.intra.42.fr/v2/me</code></pre>
+            </section>
+          </div>
+
+          <p class="footer-note text-zinc-500">
+            This page is a local mock of Intra V3 used to preview the themes.
+            It is not part of the extension bundle.
+          </p>
+        </main>
+      </div>
+    </div>
+
+    <script src="../src/themes.js"></script>
+    <script>
+      (function () {
+        var style = document.createElement("style");
+        style.textContent = I42.varsCss();
+        document.head.appendChild(style);
+
+        var container = document.getElementById("themes");
+        var html = document.documentElement;
+        var buttons = [];
+
+        function apply(id, push) {
+          var theme = I42.byId[id] || I42.themes[0];
+          html.setAttribute("data-i42-theme", theme.id);
+          html.setAttribute("data-i42-mode", theme.mode);
+          html.setAttribute("data-i42-projects", "levels");
+          html.classList.toggle("dark", theme.mode === "dark");
+          buttons.forEach(function (button) {
+            button.classList.toggle("active", button.dataset.theme === theme.id);
+          });
+          if (push && window.history && history.replaceState) {
+            history.replaceState(null, "", "?theme=" + theme.id);
+          }
+        }
+
+        I42.themes.forEach(function (theme) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "theme-btn";
+          button.dataset.theme = theme.id;
+          button.textContent = theme.name;
+          button.addEventListener("click", function () {
+            apply(theme.id, true);
+          });
+          container.appendChild(button);
+          buttons.push(button);
+        });
+
+        var params = new URLSearchParams(window.location.search);
+        apply(params.get("theme") || I42.defaultTheme, false);
+
+        /* Mirror content.js's non-destructive quest-card styling. */
+        var XP_RE = /(\d[\d\s.,]*)\s*(?:xp|points?)\b/i;
+        var INFO_RES = [
+          /\b(\d+\s*(?:h|hrs?|hours?|d|days?|w|weeks?))\b/i,
+          /\b(easy|medium|hard|beginner|intermediate|advanced)\b/i,
+          /\b(group|solo|individual|team)\b/i,
+          /\brank\s*\d+\b/i,
+          /\b(\d{1,3}%)\b/,
+          /\b(\d+\s*(?:day|days|week|weeks|month|months)\s+ago)\b/i
+        ];
+        function quoteCss(value) {
+          return '"' + String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+        }
+        document.querySelectorAll(".project-card").forEach(function (card) {
+          var title = card.querySelector(".title, strong, h1, h2, h3, h4");
+          var text = (card.textContent || "").replace(/\s+/g, " ").trim();
+          if (title) {
+            text = text.replace(title.textContent.trim(), " ");
+          }
+          var xp = text.match(XP_RE);
+          var chips = [];
+          INFO_RES.forEach(function (re) {
+            var match = text.match(re);
+            if (match && chips.indexOf(match[1]) === -1) {
+              chips.push(match[1]);
+            }
+          });
+          var button = card.querySelector("button");
+          var details = card.querySelector(".subject");
+          var acceptLink = !button && title && title.tagName === "A" ? title : null;
+          if (!button && !acceptLink) {
+            var href =
+              (details && details.getAttribute("href")) ||
+              (title && title.getAttribute("href")) ||
+              card.getAttribute("data-href");
+            if (href) {
+              button = document.createElement("a");
+              button.href = href;
+              button.className = "btn primary";
+              button.textContent = "Register";
+              card.appendChild(button);
+            }
+          }
+
+          card.classList.add("i42-quest");
+          card.querySelectorAll(".meta").forEach(function (meta) {
+            meta.classList.add("i42-native-meta");
+          });
+          if (xp) {
+            card.style.setProperty(
+              "--i42-quest-xp",
+              quoteCss(xp[1].replace(/[\s.,]/g, "") + " XP")
+            );
+          }
+          if (chips.length) {
+            card.style.setProperty("--i42-quest-info", quoteCss(chips.join(" · ")));
+          }
+          if (title) {
+            title.classList.add("i42-quest-title");
+          }
+          if (button) {
+            button.classList.add("i42-accept");
+          }
+          if (details) {
+            details.classList.add("i42-details");
+          }
+          if (acceptLink) {
+            acceptLink.classList.add("i42-accept-link");
+          }
+        });
+
+        /* The left sidebar stays visible; only edges are optional here. */
+        var edgesEl = document.getElementById("demo-edges");
+        html.removeAttribute("data-i42-sidebar");
+        html.setAttribute("data-i42-projects", "levels");
+
+        function applyLayout(push) {
+          var value = edgesEl.value;
+          if (value === "round") {
+            html.removeAttribute("data-i42-edges");
+          } else {
+            html.setAttribute("data-i42-edges", value);
+          }
+          if (push && history.replaceState) {
+            var next = new URLSearchParams(window.location.search);
+            next.set("edges", value);
+            history.replaceState(null, "", "?" + next.toString());
+          }
+        }
+
+        edgesEl.value = params.get("edges") || "round";
+        edgesEl.addEventListener("change", function () {
+          applyLayout(true);
+        });
+        applyLayout(false);
+      })();
+    </script>
+  </body>
+</html>

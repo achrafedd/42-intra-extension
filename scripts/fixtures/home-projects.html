@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../src/base.css" />
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
+  .row::before, .row::after { content: " "; display: table; }
+  .row::after { clear: both; }
+  .col-lg-3 { float: left; width: 25%; padding: 0 15px; box-sizing: border-box; }
+</style>
+</head>
+<body class="bg-zinc-50">
+<div class="page-content">
+  <div class="container-item project-home" id="project-show">
+    <h2 class="font-weight-bold text-center">Open teams</h2>
+    <div class="row">
+      <a class="simple-link col-lg-3 col-sm-4 col-xs-6" href="/42cursus-alone-in-the-dark/aeddiba">
+        <div class="project-summary">
+          <div class="project-status-box" data-status="subscribed" style="height: 200px;">
+            <b class="pb-2">Alone in the Dark</b>
+            <span class="iconf-power-2"></span>
+            <small>In progress</small>
+          </div>
+        </div>
+      </a>
+    </div>
+    <h2 class="font-weight-bold text-center">Some recommended projects</h2>
+    <div class="row">
+      <a class="simple-link col-lg-3 col-sm-4 col-xs-6" href="/projects/tree_nity" data-xp="1250" data-description="Build an AVL tree and explore self-balancing binary search structures.">
+        <div class="project-summary">
+          <div class="project-status-box" style="background-color: #ccc; height: 200px;">
+            <b class="pb-2">tree_nity</b>
+            <span class="iconf-star-1"></span>
+          </div>
+        </div>
+      </a>
+      <a class="simple-link col-lg-3 col-sm-4 col-xs-6" href="/projects/agent-smith" data-xp="2100" data-description="System administration and container orchestration quest.">
+        <div class="project-summary">
+          <div class="project-status-box" data-status="recommended" style="background-color: #ccc; height: 200px;">
+            <b class="pb-2">Agent Smith</b>
+            <span class="iconf-star-1"></span>
+          </div>
+        </div>
+      </a>
+      <a class="simple-link col-lg-3 col-sm-4 col-xs-6" href="/projects/inception">
+        <div class="project-summary">
+          <div class="project-status-box" data-status="in progress" style="height: 200px;">
+            <b class="pb-2">Inception</b>
+            <small>Evaluation needed</small>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+  var params = new URLSearchParams(location.search);
+  localStorage.setItem(
+    "__i42_theme_cache__",
+    JSON.stringify({
+      enabled: true,
+      theme: params.get("theme") || "arcade",
+      accent: null,
+      edges: params.get("edges") || "round"
+    })
+  );
+</script>
+<script src="../../src/themes.js"></script>
+<script src="../../src/content.js"></script>
+<p id="status"></p>
+<script>
+  setTimeout(function () {
+    document.getElementById("status").textContent =
+      "projects=" + document.documentElement.getAttribute("data-i42-projects") +
+      " | boxes=" + document.querySelectorAll(".project-status-box").length +
+      " | quests=" + document.querySelectorAll(".i42-quest").length +
+      " | rec=" + document.querySelectorAll(".i42-rec-card").length +
+      " | btns=" + document.querySelectorAll(".i42-rec-btn").length +
+      " | titles=" + document.querySelectorAll(".i42-quest-title").length;
+  }, 300);
+</script>
+</body>
+</html>

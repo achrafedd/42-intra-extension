@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Content script fixture</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        font-family: system-ui, sans-serif;
+      }
+      .card {
+        padding: 20px;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 12px;
+        max-width: 420px;
+      }
+      .row {
+        margin-top: 14px;
+      }
+      input {
+        padding: 9px 11px;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 8px;
+        font: inherit;
+        width: 100%;
+      }
+      button {
+        padding: 8px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="bg-zinc-50">
+    <div class="card bg-white border border-neutral-200">
+      <h1 class="text-black">Content script fixture</h1>
+      <p class="text-zinc-500">
+        If the extension is active, this card is dark with light text.
+      </p>
+      <div class="row">
+        <input class="form-control" placeholder="Search…" />
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="primary">Primary</button>
+        <button class="btn btn-default" id="default">Default</button>
+      </div>
+    </div>
+  </body>
+</html>

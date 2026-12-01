@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-i42-fixture-projects="1">
+  <head>
+    <script>
+      /* Simulate the dashboard/home page: no explicit project route. */
+      if (new URLSearchParams(location.search).get("home") === "1") {
+        document.documentElement.removeAttribute("data-i42-fixture-projects");
+        document.documentElement.setAttribute("data-i42-fixture-home", "1");
+      }
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content script E2E fixture</title>
+    <link rel="stylesheet" href="../../src/base.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: system-ui, sans-serif;
+      }
+      .shell {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      .side {
+        width: 64px;
+        padding: 12px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .side .dot {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .card {
+        flex: 1;
+        padding: 20px;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 12px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 9px 11px;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 8px;
+        font: inherit;
+      }
+      button {
+        padding: 8px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid;
+      }
+      pre {
+        padding: 12px;
+        border-radius: 8px;
+        overflow: auto;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .project-card,
+      .legacy-card,
+      .recommended-project {
+        position: relative;
+        padding: 12px;
+        border: 1px solid;
+        border-radius: 10px;
+        text-decoration: none;
+      }
+      /* Simulate Tailwind's emitted hover utility. base.css must override it. */
+      .hover\:bg-zinc-100:hover {
+        background-color: #ffffff !important;
+      }
+      #status {
+        margin-top: 18px;
+        font: 12px ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body class="bg-zinc-50">
+    <div class="shell">
+      <aside class="side sidebar bg-[#4E5566]">
+        <div class="dot bg-primary">42</div>
+        <a class="nav-item text-zinc-500" href="#home" title="Home">⌂</a>
+        <a class="nav-item text-zinc-500" href="#projects" title="Projects">▣</a>
+        <a class="nav-item text-zinc-500" href="/projects/inception" title="In Progress">In Progress</a>
+        <a class="nav-item text-zinc-500" href="#users" title="Users">◉</a>
+      </aside>
+
+      <main class="card bg-white border border-neutral-200">
+        <h1 class="text-black">Content script E2E fixture</h1>
+        <p class="text-zinc-500">
+          This page loads the real themes.js, content.js and base.css. The
+          theme below comes from the localStorage cache, exactly like a real
+          first paint on intra.42.fr.
+        </p>
+
+        <div style="display: flex; gap: 10px; margin: 16px 0">
+          <input class="form-control" placeholder="Search users…" />
+          <select class="form-control">
+            <option>1337 Rabat</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn btn-primary" id="primary">Primary</button>
+          <button class="btn btn-default" id="default">Default</button>
+          <button class="btn btn-success" id="success">Success</button>
+          <button class="btn btn-danger" id="danger">Danger</button>
+        </div>
+
+        <div class="projects project-list">
+          <div class="project-card hover:bg-zinc-100">
+            <strong class="text-black">Inception</strong>
+            <div class="text-zinc-500">420 XP · 3 days · Group</div>
+            <button class="btn btn-primary" type="button">Register</button>
+            <a class="subject-link" href="/projects/inception">Subject</a>
+          </div>
+          <div class="project-card hover:bg-zinc-100">
+            <strong class="text-black">Exam Rank 05</strong>
+            <div class="text-zinc-500">800 XP · Solo · Hard</div>
+            <button class="btn btn-primary" type="button">Register</button>
+            <a class="subject-link" href="/projects/exam-rank-05">Subject</a>
+          </div>
+          <div class="legacy-card" data-subject="/projects/libft">
+            <strong class="text-black">Libft</strong>
+            <div class="text-zinc-500">1200 XP · Hard · Solo</div>
+            <button class="btn btn-primary" type="button">Accept</button>
+          </div>
+          <div class="legacy-card">
+            <strong class="text-black">ft_transcendence</strong>
+            <div class="text-zinc-500">4200 XP · 5 days · Group</div>
+            <button class="btn btn-primary" type="button">Register</button>
+            <a class="subject-link" href="/projects/ft_transcendence">Subject</a>
+          </div>
+          <div class="recommended-project">
+            <strong class="text-black">Born2beroot</strong>
+            <div class="text-zinc-500">300 XP · Easy · Solo</div>
+          </div>
+          <!-- React-style row: no <a>, only a data URL. -->
+          <div class="v3-row" data-href="/projects/react-libft">
+            <strong class="text-black">React Libft</strong>
+            <div class="text-zinc-500">250 XP · Solo · 1 day ago</div>
+          </div>
+        </div>
+
+        <!-- 42 projects.intra.42.fr home-style recommended cards. -->
+        <div class="row">
+          <a class="simple-link col-lg-3 col-sm-4 col-xs-6" href="/projects/agent-smith">
+            <div class="project-summary">
+              <div class="project-status-box" data-status="recommended" style="height: 200px;">
+                <b class="pb-2">Agent Smith</b>
+                <span class="iconf-star-1"></span>
+              </div>
+            </div>
+          </a>
+          <a class="simple-link col-lg-3 col-sm-4 col-xs-6" href="/projects/inception">
+            <div class="project-summary">
+              <div class="project-status-box" data-status="in progress" style="height: 200px;">
+                <b class="pb-2">Inception</b>
+                <small>Evaluation needed</small>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Intra V3 dashboard: generic card class + project rows. -->
+        <div class="bg-white md:h-96">
+          <h2 class="font-bold text-black uppercase text-sm">Projects</h2>
+          <div class="flex flex-col w-full h-full">
+            <div class="h-full">
+              <ul>
+                <li>
+                  <a href="/projects/42cursus-libft/projects_users/123">Libft</a>
+                </li>
+                <li>
+                  <a href="/projects/42cursus-inception/projects_users/124">Inception</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <table class="table-striped">
+          <thead>
+            <tr>
+              <th class="text-zinc-500">Project</th>
+              <th class="text-zinc-500">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-black">Inception</td>
+              <td class="text-green-500">Validated</td>
+            </tr>
+            <tr>
+              <td class="text-black">Exam Rank 05</td>
+              <td class="text-red-500">Failed</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <pre><code>const theme = "catppuccin";</code></pre>
+
+        <p id="status" class="text-zinc-500"></p>
+      </main>
+    </div>
+
+    <script>
+      // Seed the synchronous cache used by content.js before it runs.
+      var params = new URLSearchParams(location.search);
+      localStorage.setItem(
+        "__i42_theme_cache__",
+        JSON.stringify({
+          enabled: params.get("enabled") !== "0",
+          theme: params.get("theme") || "catppuccin",
+          accent: params.get("accent"),
+          edges: params.get("edges") || "round"
+        })
+      );
+    </script>
+    <script src="../../src/themes.js"></script>
+    <script src="../../src/content.js"></script>
+    <script>
+      // Wait for content.js's scheduled DOM enhancers before reporting.
+      setTimeout(function () {
+        var root = document.documentElement;
+        var bodyStyle = getComputedStyle(document.body);
+        var buttonStyle = getComputedStyle(document.getElementById("primary"));
+        var cardStyle = getComputedStyle(document.querySelector(".project-card"));
+        var sidebar = document.querySelector("aside");
+        var sidebarStyle = getComputedStyle(sidebar);
+        var dock = document.getElementById("i42-bottom-dock");
+        var dockStyle = dock && getComputedStyle(dock);
+        var quest = document.querySelector(".project-card.i42-quest");
+        var questAccept = quest && quest.querySelector("button.i42-accept");
+        var questDetails = quest && quest.querySelector(".i42-details");
+        var questTitle = quest && quest.querySelector(".i42-quest-title");
+        var questXp = quest && quest.style.getPropertyValue("--i42-quest-xp");
+        var questInfo = quest && quest.style.getPropertyValue("--i42-quest-info");
+        var xpContent = quest && getComputedStyle(quest, "::before").content;
+        var infoContent = quest && getComputedStyle(quest, "::after").content;
+        var allQuests = document.querySelectorAll(".i42-quest").length;
+        var legacyQuests = document.querySelectorAll(".legacy-card.i42-quest").length;
+        var injected = document.querySelectorAll(".i42-injected.i42-details").length;
+        var v3Quests = document.querySelectorAll(
+          ".bg-white.md\\:h-96 li.i42-quest"
+        ).length;
+        var v3Accept = document.querySelectorAll(
+          ".bg-white.md\\:h-96 .i42-accept-link"
+        ).length;
+        var v3Details = document.querySelectorAll(
+          ".bg-white.md\\:h-96 .i42-injected.i42-details"
+        ).length;
+        var wrapperQuests = document.querySelectorAll(
+          ".projects.project-list.i42-quest, .bg-white.md\\:h-96.i42-quest"
+        ).length;
+        var navQuests = document.querySelectorAll(".sidebar .i42-quest").length;
+        var questName = questTitle && questTitle.textContent.trim();
+
+        document.getElementById("status").textContent =
+          "theme=" +
+          root.getAttribute("data-i42-theme") +
+          " | mode=" +
+          root.getAttribute("data-i42-mode") +
+          " | .dark=" +
+          root.classList.contains("dark") +
+          " | vars=" +
+          !!root.style.getPropertyValue("--i42-bg") +
+          " | bg=" +
+          bodyStyle.backgroundColor +
+          " | button=" +
+          buttonStyle.backgroundColor +
+          "/" +
+          buttonStyle.color +
+          " | edges=" +
+          root.getAttribute("data-i42-edges") +
+          " | sidebar=" +
+          root.getAttribute("data-i42-sidebar") +
+          " | projects=" +
+          root.getAttribute("data-i42-projects") +
+          " | card=" +
+          cardStyle.borderLeftWidth +
+          "/" +
+          cardStyle.borderLeftColor +
+          "/" +
+          cardStyle.borderRadius +
+          " | quest=" +
+          !!quest +
+          "/" +
+          !!questAccept +
+          "/" +
+          !!questDetails +
+          "/" +
+          !!questTitle +
+          "/" +
+          !!questXp +
+          "/" +
+          !!questInfo +
+          "/" +
+          allQuests +
+          "/" +
+          legacyQuests +
+          "/" +
+          injected +
+          "/" +
+          v3Quests +
+          "/" +
+          v3Accept +
+          "/" +
+          v3Details +
+          "/" +
+          wrapperQuests +
+          "/" +
+          navQuests +
+          " | nav=" +
+          sidebarStyle.display +
+          "/" +
+          !!dock +
+          (dock ? "/" + dock.querySelectorAll("a").length : "") +
+          (dockStyle ? "/" + dockStyle.position + "/" + dockStyle.bottom : "") +
+          " | text=" +
+          xpContent +
+          "/" +
+          infoContent +
+          " | name=" +
+          questName;
+      }, 300);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intra 42 Themes</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="38" height="38" />
+        <div>
+          <h1>Intra Themes</h1>
+          <p>Presets for intra.42.fr</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable theme">
+        <input type="checkbox" id="enabled" aria-label="Enable theme" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section id="themes" class="grid" aria-label="Theme presets"></section>
+
+    <section class="accent">
+      <div class="row">
+        <span class="label">Accent color</span>
+        <button type="button" id="accent-reset" class="link-btn">Auto</button>
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section class="layout" aria-label="Layout options">
+      <div class="row">
+        <span class="label">Layout</span>
+        <button type="button" id="layout-reset" class="link-btn">Reset</button>
+      </div>
+      <div class="layout-fields">
+        <label>
+          Edges
+          <select id="edges" aria-label="Corner style">
+            <option value="round">Round</option>
+            <option value="square">Square</option>
+          </select>
+        </label>
+        <p class="layout-note">Navigation: left sidebar (unchanged)</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span id="status" class="status" role="status" aria-live="polite">Saved</span>
+      <a href="https://intra.42.fr" target="_blank" rel="noreferrer">Open intra &nearr;</a>
+    </footer>
+
+    <script src="themes.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

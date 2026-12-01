@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Intra 42 Themes",
+  "short_name": "Intra Themes",
+  "version": "1.0.0",
+  "description": "Fifteen preset themes and layout modes for the 42 intranet (intra.42.fr), including Arcade, Cyberpunk, Matrix, Vaporwave and Retro Amber.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Intra 42 Themes",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://intra.42.fr/*", "*://*.intra.42.fr/*"],
+      "js": ["themes.js", "content.js"],
+      "css": ["base.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
