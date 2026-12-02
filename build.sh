@@ -34,7 +34,7 @@ firefox.browser_specific_settings = firefox.browser_specific_settings || {};
 firefox.browser_specific_settings.gecko =
   firefox.browser_specific_settings.gecko || {};
 firefox.browser_specific_settings.gecko.id = GECKO_ID;
-firefox.browser_specific_settings.gecko.strict_min_version = "109.0";
+firefox.browser_specific_settings.gecko.strict_min_version = "128.0";
 fs.writeFileSync(firefoxPath, JSON.stringify(firefox, null, 2) + "\n");
 NODE
 

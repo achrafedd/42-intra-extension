@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Intra calendar fixture</title>
+    <link rel="stylesheet" href="../../src/base.css">
+  </head>
+  <body>
+    <main>
+      <h1>Calendars</h1>
+      <section data-logtime-calendar>
+        <h2>Logtime</h2>
+        <div class="fc">
+          <div class="fc-toolbar"><span class="fc-toolbar-title">This month</span></div>
+          <div class="fc-daygrid-day fc-day-today" data-day="0">
+            <div class="fc-daygrid-day-top"><span class="fc-daygrid-day-number">Today</span></div>
+            <div class="fc-event"><span class="fc-event-title">1h 40m</span></div>
+            <div class="fc-event"><span class="fc-event-title">00:45</span></div>
+          </div>
+          <div class="fc-daygrid-day" data-day="-1" data-duration-minutes="80">
+            <div class="fc-daygrid-day-top"><span class="fc-daygrid-day-number">Yesterday</span></div>
+            <div class="fc-event" data-duration-minutes="80">Session</div>
+          </div>
+        </div>
+      </section>
+      <section id="events">
+        <h2>Events</h2>
+        <div class="fc">
+          <div class="fc-toolbar"><span class="fc-toolbar-title">This month</span></div>
+          <div class="fc-daygrid-day" data-day="4">
+            <button class="fc-event"><span class="fc-event-title">Shell workshop</span></button>
+          </div>
+          <div class="fc-daygrid-day" data-day="-2">
+            <button class="fc-event"><span class="fc-event-title">Past event</span></button>
+          </div>
+          <div class="fc-daygrid-day" data-day="2">
+            <button class="fc-event">
+              <span class="fc-event-time">14:00</span>
+              <span class="fc-event-title">Campus meetup</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Profile Logtime</h2>
+        <div id="user-locations"
+          data-location-graph='{"2025-03-01":"02:30:20","2025-03-02":"01:20:45","2025-02-28":"01:00:00"}'></div>
+      </section>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      document.querySelectorAll("[data-day]").forEach(function (day) {
+        const date = new Date();
+        date.setDate(date.getDate() + Number(day.dataset.day));
+        day.dataset.date = [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, "0"),
+          String(date.getDate()).padStart(2, "0")
+        ].join("-");
+      });
+      localStorage.setItem("__i42_theme_cache__", JSON.stringify({
+        enabled: params.get("enabled") !== "0",
+        theme: params.get("theme") || "midnight"
+      }));
+    </script>
+    <script src="../../src/themes.js"></script>
+    <script src="../../src/content.js"></script>
+  </body>
+</html>

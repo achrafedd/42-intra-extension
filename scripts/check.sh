@@ -61,6 +61,15 @@ for (const theme of themes) {
 }
 
 console.log("  ok (" + themes.length + " themes: " + [...ids].join(", ") + ")");
+
+const { contrastText, luminance } = globalThis.I42.color;
+for (let channel = 0; channel <= 255; channel++) {
+  const background = "#" + channel.toString(16).padStart(2, "0").repeat(3);
+  const pair = [luminance(background), luminance(contrastText(background))];
+  const ratio = (Math.max(...pair) + 0.05) / (Math.min(...pair) + 0.05);
+  if (ratio < 4.5) throw new Error(background + ": accent text contrast below 4.5:1");
+}
+console.log("  ok (accent text contrast across the luminance range)");
 NODE
 
 echo "→ Layout and hover overrides"

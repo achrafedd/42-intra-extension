@@ -77,6 +77,19 @@ html[data-i42-theme] header {
   border-color: var(--i42-border);
 }
 
+html[data-i42-theme] main {
+  background-image: radial-gradient(
+    ellipse at 50% 0,
+    color-mix(in srgb, var(--i42-primary) 8%, transparent),
+    transparent 34rem
+  );
+}
+
+html[data-i42-theme] :is(main, .page-content) :is(h1, h2) {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
 /* ================================================================== */
 /* Navigation and sidebar                                             */
 /* ================================================================== */
@@ -121,6 +134,7 @@ html[data-i42-theme] [class*="sidebar"] a[aria-current="page"],
 html[data-i42-theme] [class*="nav-left"] a[aria-current="page"] {
   color: var(--i42-primary) !important;
   background-color: var(--i42-hover) !important;
+  box-shadow: inset 3px 0 var(--i42-primary);
 }
 
 html[data-i42-theme] [class*="sidebar"] svg,
@@ -672,8 +686,8 @@ html[data-i42-theme][data-i42-projects="levels"] :is(
   [class*="project-list"]
 ) {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
-  gap: 12px !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+  gap: 16px !important;
 }
 
 /* Keep non-enhanced project containers on-theme without changing layout. */
@@ -699,11 +713,12 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-quest {
   position: relative;
   display: block;
   min-height: 0;
-  padding: 46px 16px 46px !important;
+  padding: 18px 16px 92px !important;
   overflow: hidden;
   border: 1px solid var(--i42-border) !important;
   border-left: 3px solid var(--i42-primary) !important;
-  border-radius: 12px !important;
+  border-left: 3px solid color-mix(in srgb, var(--i42-primary) 72%, var(--i42-border)) !important;
+  border-radius: 14px !important;
   background-color: var(--i42-surface) !important;
   background-image: linear-gradient(
     160deg,
@@ -711,7 +726,7 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-quest {
     var(--i42-surface-2) 100%
   );
   color: var(--i42-text);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
   transition:
     transform 0.15s,
     border-color 0.15s,
@@ -722,14 +737,18 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-quest > * {
   min-width: 0;
 }
 
+html[data-i42-theme][data-i42-projects="levels"][data-i42-edges="square"] .i42-quest {
+  border-radius: 0 !important;
+}
+
 /* XP badge. `content: none` when the card has no XP text. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-quest::before {
   content: var(--i42-quest-xp, none);
   position: absolute;
-  top: 12px;
-  left: 14px;
+  bottom: 54px;
+  left: 16px;
   z-index: 2;
-  max-width: calc(100% - 156px);
+  max-width: 76px;
   padding: 4px 8px;
   overflow: hidden;
   border: 1px solid var(--i42-primary);
@@ -747,10 +766,12 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-quest::before {
 html[data-i42-theme][data-i42-projects="levels"] .i42-quest::after {
   content: var(--i42-quest-info, none);
   position: absolute;
-  left: 14px;
-  bottom: 12px;
+  left: 100px;
+  right: 16px;
+  bottom: 54px;
   z-index: 2;
-  max-width: calc(100% - 136px);
+  width: fit-content;
+  max-width: calc(100% - 116px);
   padding: 3px 7px;
   overflow: hidden;
   border: 1px solid var(--i42-border);
@@ -789,25 +810,16 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-native-meta {
   display: none !important;
 }
 
-/* Quest name stays readable in the middle of the card. */
+/* Lead with the project name and keep actions together below the metadata. */
 html[data-i42-theme] .i42-quest-title {
   display: block !important;
-  margin: 6px 0 0 !important;
+  margin: 0 !important;
   color: var(--i42-text) !important;
-  font-size: 15px !important;
+  font-size: 19px !important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
+  overflow-wrap: anywhere;
   text-decoration: none !important;
-}
-
-/* Always-visible game label, even when the page has no XP text. */
-html[data-i42-theme][data-i42-projects="levels"] .i42-quest-title::before {
-  content: "QUEST";
-  display: block;
-  margin-bottom: 4px;
-  color: var(--i42-primary);
-  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0.14em;
 }
 
 /* A card that is a single link gets the same action label, without nesting. */
@@ -816,17 +828,17 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-quest.i42-accept-link {
   text-decoration: none !important;
 }
 
-/* The existing register link/button becomes “Accept quest”. */
+/* Keep the registration action label consistent across project layouts. */
 html[data-i42-theme] .i42-accept,
 html[data-i42-theme] .i42-register {
   position: absolute !important;
-  top: 10px !important;
-  right: 12px !important;
+  bottom: 12px !important;
+  left: 16px !important;
   z-index: 3 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  max-width: 132px !important;
+  max-width: calc(50% - 16px) !important;
   padding: 8px 12px !important;
   border: 0 !important;
   border-radius: 8px !important;
@@ -844,7 +856,7 @@ html[data-i42-theme] .i42-register {
 
 html[data-i42-theme] .i42-accept::after,
 html[data-i42-theme] .i42-register::after {
-  content: "Accept quest";
+  content: "Register";
   font-size: 11px;
 }
 
@@ -862,10 +874,11 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-accept-link {
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-accept-link::after {
-  content: "Accept quest";
+  content: "Register";
   position: absolute;
-  top: 10px;
-  right: 12px;
+  bottom: 12px;
+  left: 16px;
+  right: auto;
   z-index: 3;
   display: block;
   width: fit-content;
@@ -882,12 +895,13 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-accept-link::after {
 /* Subject/details link stays a real link, but reads as a quest action. */
 html[data-i42-theme] .i42-details {
   position: absolute !important;
-  right: 12px !important;
-  bottom: 11px !important;
+  right: 16px !important;
+  bottom: 12px !important;
   z-index: 3 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  max-width: calc(50% - 16px);
   padding: 4px 8px !important;
   border: 1px solid var(--i42-primary) !important;
   border-radius: 7px !important;
@@ -916,7 +930,7 @@ html[data-i42-theme] .i42-details:hover {
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-row {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)) !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
   grid-auto-rows: 1fr !important;
   align-items: stretch !important;
   gap: 20px !important;
@@ -944,203 +958,40 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-rec-row > .i42-rec-card {
   margin: 0 !important;
 }
 
-/* Default theme-adaptive variables for recommended cards. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-quest.i42-rec-card {
-  --i42-rec-bg: var(--i42-bg);
-  --i42-rec-grid: rgba(255, 255, 255, 0.055);
-  --i42-rec-pink: var(--i42-primary);
-  --i42-rec-cyan: var(--i42-warning);
-  --i42-rec-hairline: var(--i42-primary);
-  --i42-rec-title-top: var(--i42-text);
-  --i42-rec-title-mid: var(--i42-primary);
-  --i42-rec-title-bot: var(--i42-warning);
-  --i42-rec-title-shadow: rgba(0, 0, 0, 0.72);
-  --i42-rec-subtitle: var(--i42-text);
-  --i42-rec-desc: var(--i42-muted);
-  --i42-rec-xp: var(--i42-success);
-  --i42-rec-xp-glow: rgba(63, 185, 80, 0.45);
-  --i42-rec-reward: var(--i42-muted);
-  --i42-rec-accept-bg: var(--i42-primary);
-  --i42-rec-accept-fg: var(--i42-primary-fg);
-  --i42-rec-accept-border: var(--i42-border);
-  --i42-rec-subject-bg: var(--i42-surface-2);
-  --i42-rec-subject-fg: var(--i42-text);
-  --i42-rec-subject-border: var(--i42-primary);
-  --i42-rec-glow-a: rgba(0, 0, 0, 0.48);
-  --i42-rec-glow-b: rgba(0, 0, 0, 0.25);
-
-  position: relative;
   display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
+  flex-direction: column;
   padding: 0 !important;
-  border: 0 !important;
-  border-left: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: visible !important;
   text-decoration: none !important;
-  filter:
-    drop-shadow(0 0 8px var(--i42-rec-glow-a))
-    drop-shadow(0 10px 18px var(--i42-rec-glow-b));
-  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-quest.i42-rec-card::before,
 html[data-i42-theme][data-i42-projects="levels"] .i42-quest.i42-rec-card::after {
   content: none !important;
-  display: none !important;
 }
 
-html[data-i42-theme][data-i42-projects="levels"] .i42-quest.i42-rec-card:hover,
-html[data-i42-theme][data-i42-projects="levels"] .i42-quest.i42-rec-card:focus {
-  transform: translateY(-4px);
-  border: 0 !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-  filter:
-    drop-shadow(0 0 14px var(--i42-rec-glow-a))
-    drop-shadow(0 0 24px var(--i42-rec-glow-b)) !important;
-}
-
-/* Light mode (Paper): crisp contrast on light surface. */
-html[data-i42-theme][data-i42-mode="light"][data-i42-projects="levels"] .i42-quest.i42-rec-card {
-  --i42-rec-bg: var(--i42-surface);
-  --i42-rec-grid: rgba(15, 23, 42, 0.06);
-  --i42-rec-cyan: var(--i42-border);
-  --i42-rec-title-top: var(--i42-primary);
-  --i42-rec-title-mid: var(--i42-text);
-  --i42-rec-title-bot: var(--i42-text);
-  --i42-rec-title-shadow: rgba(10, 126, 164, 0.14);
-  --i42-rec-xp-glow: rgba(26, 127, 55, 0.16);
-  --i42-rec-glow-a: rgba(15, 23, 42, 0.12);
-  --i42-rec-glow-b: rgba(10, 126, 164, 0.14);
-}
-
-/* Arcade-style themes: match project-card.jpeg's neon pink/cyan/gold/green look. */
-html[data-i42-theme="arcade"][data-i42-projects="levels"] .i42-quest.i42-rec-card,
-html[data-i42-theme="cyberpunk"][data-i42-projects="levels"] .i42-quest.i42-rec-card,
-html[data-i42-theme="vaporwave"][data-i42-projects="levels"] .i42-quest.i42-rec-card,
-html[data-i42-theme="matrix"][data-i42-projects="levels"] .i42-quest.i42-rec-card,
-html[data-i42-theme="retroamber"][data-i42-projects="levels"] .i42-quest.i42-rec-card {
-  --i42-rec-bg: #080b1d;
-  --i42-rec-grid: rgba(102, 132, 224, 0.13);
-  --i42-rec-pink: #ff2e97;
-  --i42-rec-cyan: #00e5ff;
-  --i42-rec-hairline: #00d9ff;
-  --i42-rec-title-top: #fff18a;
-  --i42-rec-title-mid: #ffb627;
-  --i42-rec-title-bot: #ff5e1a;
-  --i42-rec-title-shadow: #3b0d54;
-  --i42-rec-subtitle: #f4ecff;
-  --i42-rec-desc: #b8c2eb;
-  --i42-rec-xp: #44ff90;
-  --i42-rec-xp-glow: rgba(68, 255, 144, 0.55);
-  --i42-rec-reward: #e8def8;
-  --i42-rec-accept-bg: #12dbff;
-  --i42-rec-accept-fg: #041322;
-  --i42-rec-accept-border: #8bf3ff;
-  --i42-rec-subject-bg: #ff52b8;
-  --i42-rec-subject-fg: #1d0426;
-  --i42-rec-subject-border: #ff9fd7;
-  --i42-rec-glow-a: rgba(255, 46, 151, 0.44);
-  --i42-rec-glow-b: rgba(0, 229, 255, 0.34);
-}
-
-/* Outer chamfered neon bevel (.project-summary). */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-frame {
-  box-sizing: border-box !important;
-  position: relative;
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  height: 100% !important;
-  padding: 5px !important;
-  margin: 0 !important;
-  background: linear-gradient(
-    180deg,
-    var(--i42-rec-pink) 0%,
-    var(--i42-rec-pink) 24%,
-    var(--i42-rec-cyan) 24.5%,
-    var(--i42-rec-cyan) 75.5%,
-    var(--i42-rec-pink) 76%,
-    var(--i42-rec-pink) 100%
-  ) !important;
-  clip-path: polygon(
-    18px 0,
-    calc(100% - 18px) 0,
-    100% 18px,
-    100% calc(100% - 18px),
-    calc(100% - 18px) 100%,
-    18px 100%,
-    0 calc(100% - 18px),
-    0 18px
-  );
+  display: flex;
+  flex: 1;
+  min-width: 0;
 }
 
-/* Top and bottom center cyan accent bars on the outer bevel. */
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-frame::before,
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-frame::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 34%;
-  height: 5px;
-  background-color: var(--i42-rec-cyan);
-  pointer-events: none;
-  z-index: 1;
-}
-
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-frame::before {
-  top: 0;
-}
-
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-frame::after {
-  bottom: 0;
-}
-
-/* Inner cyber-grid body (.project-status-box). Overrides inline #ccc & height. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-body {
-  box-sizing: border-box !important;
-  position: relative;
-  z-index: 2;
   display: flex !important;
-  flex-direction: column !important;
-  flex: 1 1 auto !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 296px !important;
-  padding: 26px 16px 18px !important;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background-color: var(--i42-rec-bg) !important;
-  background-image:
-    linear-gradient(to right, var(--i42-rec-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--i42-rec-grid) 1px, transparent 1px) !important;
-  background-size: 26px 26px !important;
-  background-position: center center !important;
-  color: var(--i42-rec-subtitle) !important;
-  text-align: center;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
-  clip-path: polygon(
-    15px 0,
-    calc(100% - 15px) 0,
-    100% 15px,
-    100% calc(100% - 15px),
-    calc(100% - 15px) 100%,
-    15px 100%,
-    0 calc(100% - 15px),
-    0 15px
-  );
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  min-height: 204px;
+  padding: 16px !important;
+  background: transparent !important;
+  color: var(--i42-text);
+  text-align: start;
 }
 
-/* Hide native icon/status labels inside enhanced home cards. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-body > :is(
   small,
   [class*="iconf-"]
@@ -1148,242 +999,74 @@ html[data-i42-theme][data-i42-projects="levels"] .i42-rec-body > :is(
   display: none !important;
 }
 
-/* Crisp 8-sided inner neon hairline. */
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-hairline-svg {
-  position: absolute;
-  inset: 5px;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-hairline-svg polygon {
-  fill: none;
-  stroke: var(--i42-rec-hairline);
-  stroke-width: 1.5;
-  opacity: 0.85;
-}
-
-/* Top-right decorative diagonal hash marks (/////). */
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-ticks {
-  order: 0;
-  position: absolute;
-  top: 10px;
-  right: 26px;
-  display: flex;
-  gap: 3px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-ticks span {
-  display: block;
-  width: 3px;
-  height: 7px;
-  background-color: var(--i42-rec-cyan);
-  transform: skewX(-28deg);
-  opacity: 0.9;
-}
-
-/* Project title in bold arcade gradient typography. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-card .i42-quest-title {
-  order: 1;
-  position: relative;
-  z-index: 2;
-  display: block !important;
-  min-height: 2.35em;
+  order: -1;
   margin: 0 !important;
-  padding: 2px 8px 0 !important;
-  max-width: 100%;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
-  font-size: 18px !important;
-  font-weight: 900 !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0.07em !important;
-  text-transform: uppercase !important;
-  background: linear-gradient(
-    180deg,
-    var(--i42-rec-title-top) 0%,
-    var(--i42-rec-title-mid) 52%,
-    var(--i42-rec-title-bot) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  filter: drop-shadow(0 3px 0 var(--i42-rec-title-shadow));
-  word-break: break-word;
+  font-size: 19px !important;
+  overflow-wrap: anywhere;
 }
 
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-card .i42-quest-title::before {
-  content: none !important;
-  display: none !important;
-}
-
-/* Glowing pink divider line below the title. */
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-divider {
-  order: 2;
-  position: relative;
-  z-index: 2;
-  width: 78%;
-  height: 1.5px;
-  margin: 8px 0 7px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--i42-rec-pink) 25%,
-    var(--i42-rec-pink) 75%,
-    transparent 100%
-  );
-  box-shadow: 0 0 8px var(--i42-rec-pink);
-}
-
-/* Quest category subtitle (e.g. CORE QUEST). */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-subtitle {
-  order: 3;
-  position: relative;
-  z-index: 2;
-  color: var(--i42-rec-subtitle);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.92;
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid var(--i42-border);
+  border-radius: 5px;
+  background: var(--i42-hover);
+  color: var(--i42-text);
+  font-size: 11px;
+  line-height: 1.3;
 }
 
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-team .i42-rec-subtitle {
-  padding: 2px 8px;
-  border: 1px solid var(--i42-rec-cyan);
-  border-radius: 4px;
-  color: var(--i42-rec-cyan);
-  background-color: rgba(0, 229, 255, 0.08);
-  opacity: 1;
-}
-
-/* Short clamped project description inside the center grid. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-desc {
-  order: 4;
-  position: relative;
-  z-index: 2;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  width: 100%;
-  margin: 12px 0 6px;
-  padding: 0 6px;
-  overflow: hidden;
-  color: var(--i42-rec-desc);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.45;
-  text-overflow: ellipsis;
-  opacity: 0.9;
+  color: var(--i42-muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-desc.is-empty {
-  display: none !important;
+  display: none;
 }
 
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-spacer {
-  order: 5;
-  flex: 1 1 auto;
-  min-height: 22px;
-}
-
-/* Reward block (+1250 XP / REWARD). */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-reward {
-  order: 6;
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  margin-bottom: 14px;
+  color: var(--i42-text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-xp-val {
-  color: var(--i42-rec-xp) !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
-  font-size: 13px !important;
-  font-weight: 800 !important;
-  line-height: 1.1 !important;
-  letter-spacing: 0.06em !important;
-  text-shadow: 0 0 8px var(--i42-rec-xp-glow);
-}
-
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-xp-val.is-empty {
-  font-size: 11px !important;
-  letter-spacing: 0.12em !important;
-}
-
-html[data-i42-theme][data-i42-projects="levels"] .i42-rec-reward-label {
-  color: var(--i42-rec-reward) !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
-  font-size: 8px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.2em !important;
-  line-height: 1.1 !important;
-  text-transform: uppercase !important;
-  opacity: 0.88;
-}
-
-/* Side-by-side chamfered action buttons at bottom. */
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-actions {
-  order: 7;
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--i42-border);
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 40px;
+  flex: 1 1 100px;
+  min-height: 38px;
   padding: 6px 8px !important;
-  border: 2px solid transparent !important;
-  border-radius: 0 !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  text-align: center !important;
+  border: 1px solid var(--i42-border) !important;
+  border-radius: 7px !important;
+  font: 700 12px/1.25 system-ui, sans-serif !important;
+  text-align: center;
   cursor: pointer;
-  clip-path: polygon(
-    7px 0,
-    calc(100% - 7px) 0,
-    100% 7px,
-    100% calc(100% - 7px),
-    calc(100% - 7px) 100%,
-    7px 100%,
-    0 calc(100% - 7px),
-    0 7px
-  );
-  transition: filter 0.15s ease, transform 0.15s ease;
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-btn-accept {
-  background-color: var(--i42-rec-accept-bg) !important;
-  color: var(--i42-rec-accept-fg) !important;
-  border-color: var(--i42-rec-accept-border) !important;
+  background: var(--i42-primary) !important;
+  color: var(--i42-primary-fg) !important;
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-btn-subject {
-  background-color: var(--i42-rec-subject-bg) !important;
-  color: var(--i42-rec-subject-fg) !important;
-  border-color: var(--i42-rec-subject-border) !important;
+  background: var(--i42-surface-2) !important;
+  color: var(--i42-text) !important;
 }
 
 html[data-i42-theme][data-i42-projects="levels"] .i42-rec-btn:hover {
   filter: brightness(1.12);
-  transform: translateY(-1px);
 }
 
 /* ================================================================== */
@@ -1420,4 +1103,1049 @@ html[data-i42-theme] #logo {
 
 html[data-i42-theme][data-i42-mode="light"] #logo {
   filter: none;
+}
+
+/* Project Finder */
+html[data-i42-theme] .i42-finder-launch {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--i42-primary);
+  color: var(--i42-primary-fg);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 28%);
+  font: 700 14px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-finder {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  border: 1px solid var(--i42-border);
+  border-top: 3px solid var(--i42-primary);
+  border-radius: 14px;
+  background: var(--i42-surface);
+  color: var(--i42-text);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 36%);
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+html[data-i42-theme] .i42-finder::backdrop {
+  background: rgb(0 0 0 / 56%);
+}
+
+html[data-i42-theme][data-i42-edges="square"] .i42-finder {
+  border-radius: 0;
+}
+
+html[data-i42-theme] .i42-finder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+html[data-i42-theme] .i42-finder-header h2 {
+  margin: 0;
+  font: 700 22px/1.2 system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+html[data-i42-theme] .i42-finder input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--i42-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+html[data-i42-theme] .i42-finder-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 2px;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-finder-filter input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+html[data-i42-theme] .i42-finder-status {
+  margin: 6px 0 8px;
+  color: var(--i42-muted);
+  font-size: 13px;
+}
+
+html[data-i42-theme] .i42-finder-results {
+  max-height: min(48vh, 440px);
+  margin: 0;
+  padding: 0 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+html[data-i42-theme] .i42-finder-results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--i42-border);
+}
+
+html[data-i42-theme] .i42-finder-results a {
+  min-width: 0;
+  padding: 4px 0;
+  color: var(--i42-text);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-i42-theme] .i42-finder button {
+  flex: none;
+  min-width: 64px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--i42-border);
+  border-radius: 7px;
+  background: var(--i42-surface-2);
+  color: var(--i42-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-finder button[aria-pressed="true"] {
+  border-color: var(--i42-primary);
+  background: var(--i42-primary);
+  color: var(--i42-primary-fg);
+}
+
+html[data-i42-theme] .i42-finder button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+html[data-i42-theme] :is(.i42-finder-launch, .i42-finder :is(button, a, input)):focus-visible {
+  outline: 2px solid var(--i42-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-i42-theme] :is(.i42-quest, .i42-accept, .i42-register) {
+    transition: none;
+  }
+}
+
+/* Calendar and Logtime */
+html[data-i42-theme] .i42-calendar {
+  --fc-border-color: var(--i42-border);
+  --fc-page-bg-color: var(--i42-surface);
+  --fc-today-bg-color: var(--i42-hover);
+  --fc-button-bg-color: var(--i42-surface-2);
+  --fc-button-border-color: var(--i42-border);
+  --fc-button-text-color: var(--i42-text);
+  --fc-button-hover-bg-color: var(--i42-hover);
+  --fc-button-hover-border-color: var(--i42-border);
+  --fc-button-active-bg-color: var(--i42-hover);
+  --fc-button-active-border-color: var(--i42-primary);
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-toolbar, .rbc-toolbar) {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-toolbar-title, .fc-toolbar h2, .rbc-toolbar-label) {
+  color: var(--i42-text);
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 700;
+}
+
+html[data-i42-theme] .i42-calendar :is(td, th, .rbc-day-bg, .rbc-month-row) {
+  border-color: var(--i42-border) !important;
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-col-header-cell, .fc-day-header, .rbc-header) {
+  background: var(--i42-surface-2);
+  color: var(--i42-text);
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-day-sat, .fc-day-sun, .fc-sat, .fc-sun) {
+  background-color: color-mix(in srgb, var(--i42-surface) 70%, var(--i42-bg));
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-day-today, .fc-today, .rbc-today) {
+  background-color: var(--i42-hover) !important;
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-day-today, .fc-today) :is(.fc-daygrid-day-number, .fc-day-number) {
+  border-radius: 5px;
+  background: var(--i42-primary);
+  color: var(--i42-primary-fg) !important;
+  font-weight: 750;
+}
+
+html[data-i42-theme] .i42-calendar [data-i42-calendar-logged] {
+  background-image: linear-gradient(180deg, var(--i42-hover), transparent 50%);
+}
+
+html[data-i42-theme] .i42-calendar [data-i42-calendar-logged] .fc-daygrid-day-top {
+  flex-wrap: wrap;
+}
+
+html[data-i42-theme] .i42-calendar-duration {
+  display: inline-block;
+  margin: 3px;
+  padding: 2px 5px;
+  border: 1px solid var(--i42-border);
+  border-radius: 5px;
+  background: var(--i42-surface);
+  color: var(--i42-text);
+  font: 700 11px/1.25 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html[data-i42-theme] .i42-calendar :is(.fc-daygrid-event, .fc-timegrid-event, .fc-h-event, .rbc-event) {
+  border-inline-start: 3px solid var(--i42-primary) !important;
+}
+
+html[data-i42-theme] .i42-calendar-agenda {
+  margin: 0 0 10px;
+  border: 1px solid var(--i42-border);
+  border-radius: 8px;
+  background: var(--i42-surface);
+  color: var(--i42-text);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+html[data-i42-theme][data-i42-edges="square"] :is(.i42-calendar-agenda, .i42-calendar-duration) {
+  border-radius: 0;
+}
+
+html[data-i42-theme] .i42-calendar-agenda summary {
+  padding: 9px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-calendar-agenda ul {
+  max-height: 250px;
+  margin: 0;
+  padding: 0 12px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+html[data-i42-theme] .i42-calendar-agenda li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--i42-border);
+}
+
+html[data-i42-theme] .i42-calendar-agenda time {
+  color: var(--i42-muted);
+  font-size: 12px;
+}
+
+html[data-i42-theme] .i42-calendar-agenda button {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--i42-text);
+  font: inherit;
+  font-weight: 650;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-calendar-agenda :is(summary, button):focus-visible {
+  outline: 2px solid var(--i42-primary);
+  outline-offset: -2px;
+}
+
+html[data-i42-theme] .i42-logtime-replaced {
+  display: none !important;
+}
+
+html[data-i42-theme] .i42-logtime-month {
+  --i42-event-bg: #32264f;
+  --i42-event-border: #9473d6;
+  --i42-event-text: #f0e8ff;
+  --i42-event-badge: #56358c;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--i42-border);
+  border-radius: 8px;
+  background: var(--i42-surface);
+  color: var(--i42-text);
+  font: 12px/1.45 system-ui, sans-serif;
+}
+
+html[data-i42-theme][data-i42-mode="light"] .i42-logtime-month {
+  --i42-event-bg: #f2eaff;
+  --i42-event-border: #8257bf;
+  --i42-event-text: #3e1d6c;
+  --i42-event-badge: #e4d4ff;
+}
+
+html[data-i42-theme] .i42-logtime-month h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+html[data-i42-theme] .i42-logtime-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+html[data-i42-theme] .i42-logtime-navigation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+html[data-i42-theme] .i42-logtime-navigation span {
+  min-width: 9em;
+  text-align: center;
+}
+
+html[data-i42-theme] .i42-logtime-navigation button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--i42-border);
+  border-radius: 6px;
+  background: var(--i42-surface-2);
+  color: var(--i42-text);
+  font: 700 20px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-logtime-navigation button:hover:not(:disabled) {
+  background: var(--i42-hover);
+}
+
+html[data-i42-theme] .i42-logtime-navigation button:focus-visible {
+  outline: 2px solid var(--i42-primary);
+  outline-offset: 2px;
+}
+
+html[data-i42-theme] .i42-logtime-navigation button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+html[data-i42-theme] .i42-logtime-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+html[data-i42-theme] .i42-logtime-weekdays {
+  margin-bottom: 3px;
+  color: var(--i42-muted);
+}
+
+html[data-i42-theme] .i42-logtime-grid time {
+  display: grid;
+  align-content: start;
+  min-height: 39px;
+  padding: 3px 1px;
+  border: 1px solid var(--i42-border);
+  background: var(--i42-bg);
+}
+
+html[data-i42-theme] .i42-logtime-grid time.i42-logtime-active {
+  background: var(--i42-hover);
+}
+
+html[data-i42-theme] .i42-logtime-grid time.i42-logtime-event-day {
+  background: var(--i42-event-bg);
+  border-color: var(--i42-event-border);
+  color: var(--i42-event-text);
+}
+
+html[data-i42-theme] .i42-logtime-grid time[aria-current="date"] {
+  border-color: var(--i42-primary);
+}
+
+html[data-i42-theme] .i42-logtime-grid strong {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-logtime-grid small {
+  margin: 2px 1px 0;
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: var(--i42-event-badge);
+  color: var(--i42-event-text);
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-logtime-month .i42-calendar-agenda {
+  margin: 8px 0 0;
+}
+
+/* Intra v3 profile header */
+html[data-i42-theme] .i42-profile-seat:has(> .i42-profile-seat-link) {
+  padding-inline-end: 26px !important;
+  border-color: var(--i42-primary) !important;
+  background-color: var(--i42-surface-2) !important;
+}
+
+html[data-i42-theme] .i42-profile-seat:has(> .i42-profile-seat-link:is(:hover, :focus-visible)) {
+  background-color: var(--i42-hover) !important;
+}
+
+html[data-i42-theme] .i42-profile-seat-link {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+html[data-i42-theme] .i42-profile-seat-link::after {
+  position: absolute;
+  inset-inline-end: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--i42-text);
+  font: 700 14px/1 system-ui, sans-serif;
+  content: "↗";
+}
+
+html[data-i42-theme] .i42-profile-seat-link:is(:hover, :focus-visible) {
+  outline: 2px solid var(--i42-primary);
+  outline-offset: 2px;
+}
+
+html[data-i42-theme] #cluster-map .i42-cluster-seat-target {
+  outline: 3px solid var(--i42-primary);
+  outline-offset: 2px;
+  filter: drop-shadow(0 0 4px var(--i42-primary));
+}
+
+html[data-i42-theme] #cluster-map svg .i42-cluster-seat-target :is(rect, path, polygon, circle, ellipse),
+html[data-i42-theme] #cluster-map svg :is(rect, path, polygon, circle, ellipse).i42-cluster-seat-target {
+  stroke: var(--i42-primary) !important;
+  stroke-width: 3px !important;
+  vector-effect: non-scaling-stroke;
+}
+
+html[data-i42-theme] .i42-profile-cover {
+  position: relative;
+  isolation: isolate;
+  height: auto !important;
+  min-height: 0 !important;
+  background-color: var(--i42-bg) !important;
+  background-position: center;
+}
+
+html[data-i42-theme] .i42-profile-cover::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--i42-bg);
+  opacity: 0.76;
+  pointer-events: none;
+  content: "";
+}
+
+html[data-i42-theme] .i42-profile-cover:not(:has(.i42-profile-card)) {
+  height: clamp(72px, 10vw, 132px) !important;
+}
+
+html[data-i42-theme] .i42-profile-banner {
+  border-color: var(--i42-border) !important;
+  background-color: var(--i42-surface) !important;
+  background-position: center;
+  background-size: cover;
+}
+
+html[data-i42-theme] .i42-profile-card {
+  --profile-tint: color-mix(in srgb, var(--i42-primary) 13%, var(--i42-surface));
+  border: 1px solid var(--i42-border) !important;
+  border-radius: 16px;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start;
+  background: var(--i42-surface) !important;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 15%);
+}
+
+@media (min-width: 1024px) {
+  html[data-i42-theme] .i42-profile-card.i42-profile-match-pace {
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    min-height: var(--i42-profile-pace-height, 0px) !important;
+  }
+
+  html[data-i42-theme] .i42-profile-match-pace > .i42-profile-hero-grid {
+    flex: 1 0 auto;
+    align-content: center;
+  }
+
+  html[data-i42-theme] .i42-profile-match-pace > .i42-profile-stats {
+    margin-top: auto;
+  }
+}
+
+html[data-i42-theme] .i42-profile-cover-panel {
+  border-color: var(--i42-border) !important;
+  background-color: var(--i42-surface) !important;
+}
+
+html[data-i42-theme] .i42-profile-contact {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 142px;
+  padding: 12px 16px !important;
+  border: 1px solid var(--i42-border) !important;
+  background-color: var(--i42-surface) !important;
+  color: var(--i42-text);
+  font-size: 15px;
+}
+
+html[data-i42-theme] .i42-profile-contact-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 !important;
+  width: 100% !important;
+}
+
+html[data-i42-theme] .i42-profile-contact-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 6px 9px !important;
+  min-width: 0;
+  width: 100%;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid var(--i42-border);
+  font-size: 15px !important;
+  line-height: 1.35;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-contact-row:last-child {
+  border-bottom: 0;
+}
+
+html[data-i42-theme] .i42-profile-contact-row::before {
+  flex: 0 0 72px;
+  color: var(--i42-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+html[data-i42-theme] .i42-profile-contact-email::before { content: "Email"; }
+html[data-i42-theme] .i42-profile-contact-campus::before { content: "Campus"; }
+html[data-i42-theme] .i42-profile-contact-black-hole::before { content: "Black Hole"; }
+html[data-i42-theme] .i42-profile-contact-date::before { content: "Date"; }
+
+html[data-i42-theme] .i42-profile-contact-row :is(a, span, time) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-contact-row a[href^="mailto:"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-i42-theme][data-i42-edges="square"] :is(
+  .i42-profile-card, .i42-profile-avatar, .i42-profile-dashboard-card
+) {
+  border-radius: 0 !important;
+}
+
+html[data-i42-theme] .i42-profile-identity {
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 9px !important;
+  min-height: 0 !important;
+  padding: 8px 12px !important;
+  border-radius: 15px 15px 0 0;
+  background-color: var(--i42-surface);
+  background-image: linear-gradient(115deg, var(--profile-tint, var(--i42-surface-2)), var(--i42-surface) 76%);
+  color: var(--i42-text);
+}
+
+html[data-i42-theme][data-i42-edges="square"] .i42-profile-identity {
+  border-radius: 0;
+}
+
+html[data-i42-theme] .i42-profile-hero-grid {
+  display: grid !important;
+  grid-template-areas: "avatar identity progress";
+  grid-template-columns: auto minmax(0, 1fr) minmax(116px, auto);
+  align-items: center;
+}
+
+html[data-i42-theme] .i42-profile-hero-grid > * {
+  width: auto !important;
+  min-width: 0;
+}
+
+html[data-i42-theme] .i42-profile-hero-grid:not(:has(> .i42-profile-progress-column)) {
+  grid-template-areas: "avatar identity";
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+html[data-i42-theme] .i42-profile-portrait-column {
+  grid-area: avatar;
+}
+
+html[data-i42-theme] .i42-profile-details-column {
+  grid-area: identity;
+}
+
+html[data-i42-theme] .i42-profile-progress-column {
+  grid-area: progress;
+  align-self: stretch;
+  align-content: center;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--i42-border);
+}
+
+html[data-i42-theme] .i42-profile-native-progress {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 6px 12px !important;
+  border-top: 1px solid var(--i42-border);
+}
+
+html[data-i42-theme] .i42-profile-avatar {
+  box-sizing: border-box;
+  width: clamp(58px, 5.3vw, 78px) !important;
+  height: clamp(58px, 5.3vw, 78px) !important;
+  border: 2px solid var(--i42-surface) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1px var(--i42-border);
+}
+
+html[data-i42-theme] .i42-profile-name {
+  margin: 0;
+  color: var(--i42-text) !important;
+  font-size: clamp(23px, 2.7vw, 34px) !important;
+  font-weight: 780;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-login {
+  color: var(--i42-muted) !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-level {
+  color: var(--i42-text) !important;
+  font-size: clamp(25px, 3vw, 36px) !important;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+html[data-i42-theme] .i42-profile-stats {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr));
+  gap: 1px;
+  padding: 0 !important;
+  border-top: 1px solid var(--i42-border) !important;
+  border-radius: 0 0 15px 15px;
+  background: var(--i42-border) !important;
+}
+
+html[data-i42-theme] .i42-profile-stats-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  html[data-i42-theme] .i42-profile-stats-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-i42-theme][data-i42-edges="square"] .i42-profile-stats {
+  border-radius: 0;
+}
+
+html[data-i42-theme] .i42-profile-stats > * {
+  min-width: 0;
+  background: var(--i42-surface) !important;
+}
+
+html[data-i42-theme] .i42-profile-stat {
+  box-sizing: border-box;
+  width: auto !important;
+  padding: 6px 8px !important;
+  border: 0 !important;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-stat-label {
+  display: block;
+  color: var(--i42-muted) !important;
+  font-size: 12px !important;
+  font-weight: 650;
+}
+
+html[data-i42-theme] .i42-profile-stat-value {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--i42-text) !important;
+  font-size: clamp(17px, 2vw, 22px) !important;
+  line-height: 1.15;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  html[data-i42-theme] .i42-profile-hero-grid {
+    grid-template-areas: "avatar identity" "progress progress";
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  html[data-i42-theme] .i42-profile-progress-column {
+    padding: 8px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--i42-border);
+  }
+}
+
+html[data-i42-theme] .i42-profile-dashboard-card {
+  --i42-module-accent: var(--i42-primary);
+  box-sizing: border-box;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start;
+  border: 1px solid var(--i42-border);
+  border-top: 3px solid var(--i42-module-accent);
+  border-radius: 16px;
+  padding: clamp(10px, 1.4vw, 16px) !important;
+  background-color: var(--i42-surface) !important;
+}
+
+html[data-i42-theme] .i42-profile-dashboard-grid {
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  html[data-i42-theme] .i42-profile-dashboard-grid:has(
+    > .i42-profile-module-logtime
+  ):has(> .i42-profile-module-agenda):has(> .i42-profile-module-evaluations) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  html[data-i42-theme] .i42-profile-dashboard-grid > .i42-profile-module-logtime {
+    grid-row: span 2;
+  }
+}
+
+html[data-i42-theme] .i42-profile-dashboard-title {
+  margin-block-end: 10px;
+  color: var(--i42-text) !important;
+  font-size: clamp(16px, 1.6vw, 20px) !important;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+html[data-i42-theme] .i42-profile-module-header {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-block-end: 10px;
+}
+
+html[data-i42-theme] .i42-profile-module-header .i42-profile-dashboard-title {
+  flex: none;
+  margin: 0;
+}
+
+html[data-i42-theme] .i42-profile-module-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+html[data-i42-theme] .i42-profile-module-header :is(a[href], button) {
+  width: auto;
+  padding: 4px 7px !important;
+  border: 1px solid var(--i42-border) !important;
+  border-radius: 5px;
+  background: var(--i42-surface-2) !important;
+  color: var(--i42-text) !important;
+  font-size: 11px !important;
+  line-height: 1.3;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+html[data-i42-theme] .i42-profile-module-header :is(a[href], button):hover {
+  border-color: var(--i42-primary) !important;
+}
+
+html[data-i42-theme] .i42-profile-module-agenda {
+  --i42-module-accent: var(--i42-warning);
+}
+
+html[data-i42-theme] .i42-profile-module-agenda :is(.relative.clear-both.m-1.border.rounded, li:has(time)) {
+  margin: 0 0 6px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--i42-border) !important;
+  border-inline-start: 3px solid var(--i42-module-accent) !important;
+  background: var(--i42-surface-2) !important;
+}
+
+html[data-i42-theme] .i42-profile-module-agenda .relative.clear-both.m-1.border.rounded {
+  border-radius: 8px;
+}
+
+html[data-i42-theme] .i42-profile-module-agenda time {
+  color: var(--i42-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html[data-i42-theme] .i42-profile-module-evaluations {
+  --i42-module-accent: var(--i42-success);
+}
+
+html[data-i42-theme] .i42-profile-module-evaluations :is(li, [class~="evaluation-row"]) {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--i42-border);
+}
+
+html[data-i42-theme] .i42-profile-module-evaluations :is(li, [class~="evaluation-row"]) :is(a, button) {
+  font-weight: 650;
+}
+
+html[data-i42-theme] .i42-profile-project-entry {
+  display: block;
+  margin-block: 6px;
+  padding: 8px 10px !important;
+  border: 1px solid var(--i42-border);
+  border-radius: 7px;
+  background: var(--i42-surface-2) !important;
+}
+
+html[data-i42-theme] .i42-profile-project-entry.flex {
+  display: flex;
+}
+
+html[data-i42-theme] .i42-profile-project-entry:hover,
+html[data-i42-theme] .i42-profile-project-entry:focus-within {
+  border-color: var(--i42-primary);
+}
+
+html[data-i42-theme] .i42-profile-module-projects a[href*="/projects/"] {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-marks-scroll {
+  box-sizing: border-box;
+  max-height: min(55vh, 460px) !important;
+  max-height: min(55dvh, 460px) !important;
+  min-height: 0 !important;
+  overflow: hidden auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding: 2px 6px 2px 2px !important;
+}
+
+html[data-i42-theme] .i42-profile-marks-scroll:focus-visible {
+  outline: 2px solid var(--i42-primary);
+  outline-offset: 2px;
+}
+
+html[data-i42-theme] .i42-profile-mark-entry {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+html[data-i42-theme] .i42-profile-mark-row:not(tr) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 38px;
+  margin-block-end: 4px;
+  padding: 6px 8px !important;
+  border: 1px solid var(--i42-border);
+  border-radius: 6px;
+  background-color: var(--i42-surface-2) !important;
+}
+
+html[data-i42-theme] .i42-profile-mark-row:is(:hover, :focus-within) {
+  border-color: var(--i42-primary);
+}
+
+html[data-i42-theme] .i42-profile-mark-row a[href] {
+  min-width: 0;
+  color: var(--i42-text);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+html[data-i42-theme] .i42-profile-mark-date {
+  color: var(--i42-muted);
+  font-size: 12px;
+}
+
+html[data-i42-theme] .i42-profile-mark-result {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[data-i42-theme] .i42-profile-module-achievements {
+  --i42-module-accent: var(--i42-success);
+}
+
+html[data-i42-theme] .i42-profile-module-achievements :is(li, [class~="achievement-item"]) {
+  padding: 8px;
+  border: 1px solid var(--i42-border);
+  border-radius: 6px;
+  background: var(--i42-surface-2);
+}
+
+/* Projects navigation */
+html[data-i42-theme] .i42-profile-module-projects .i42-profile-project-menu {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid var(--i42-border);
+  border-radius: 9px;
+  background: var(--i42-bg);
+}
+
+html[data-i42-theme] .i42-profile-module-projects :is(a[href], button).i42-profile-project-action {
+  display: inline-flex !important;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 9px !important;
+  border: 1px solid var(--i42-border) !important;
+  border-radius: 6px;
+  background: var(--i42-surface-2) !important;
+  color: var(--i42-text) !important;
+  font-size: 12px !important;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+}
+
+html[data-i42-theme] .i42-profile-module-projects :is(a[href], button).i42-profile-project-action:hover {
+  background: var(--i42-hover) !important;
+  border-color: var(--i42-primary) !important;
+}
+
+html[data-i42-theme] .i42-profile-module-projects :is(a[href], button).i42-profile-project-quests {
+  border-color: var(--i42-primary) !important;
+  background: var(--i42-primary) !important;
+  color: var(--i42-primary-fg) !important;
+}
+
+html[data-i42-theme] .i42-profile-module-projects :is(a[href], button).i42-profile-project-quests:hover {
+  background: var(--i42-primary) !important;
+  filter: brightness(1.1);
+}
+
+html[data-i42-theme][data-i42-projects="levels"] :is(.nav-tabs, [role="tablist"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid var(--i42-border) !important;
+  border-radius: 9px;
+  background-color: var(--i42-surface) !important;
+}
+
+html[data-i42-theme][data-i42-projects="levels"] :is(.nav-tabs > li > a, [role="tab"]) {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+html[data-i42-theme][data-i42-projects="levels"] :is(
+  .nav-tabs > li.active > a,
+  [role="tab"][aria-selected="true"]
+) {
+  background: var(--i42-hover) !important;
+  color: var(--i42-primary) !important;
+}
+
+html[data-i42-theme] .i42-profile-project-action:focus-visible,
+html[data-i42-theme][data-i42-projects="levels"] :is(.nav-tabs a, [role="tab"]):focus-visible {
+  outline: 2px solid var(--i42-primary);
+  outline-offset: 2px;
+}
+
+html[data-i42-theme][data-i42-edges="square"] .i42-profile-project-menu,
+html[data-i42-theme][data-i42-edges="square"][data-i42-projects="levels"] :is(.nav-tabs, [role="tablist"], .nav-tabs a, [role="tab"]) {
+  border-radius: 0;
 }

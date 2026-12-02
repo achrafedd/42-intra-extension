@@ -68,17 +68,15 @@
     "#f85149"
   ];
 
-  var state = {
-    enabled: true,
-    theme: I42.defaultTheme,
-    accent: null,
-    edges: "round"
-  };
+  var state = sanitize(DEFAULTS);
 
+  var settings = document.getElementById("settings");
+  var preview = document.getElementById("preview");
+  var themeStatus = document.getElementById("theme-status");
   var grid = document.getElementById("themes");
+  var filters = document.getElementById("filters");
   var enabledEl = document.getElementById("enabled");
   var swatches = document.getElementById("swatches");
-  var accentReset = document.getElementById("accent-reset");
   var statusEl = document.getElementById("status");
   var layoutReset = document.getElementById("layout-reset");
   var edgesEl = document.getElementById("edges");
@@ -108,34 +106,32 @@
     return out;
   }
 
-  function flash(message) {
+  function flash(message, isError) {
     statusEl.textContent = message;
     statusEl.classList.add("show");
-    if (statusTimer) {
-      clearTimeout(statusTimer);
+    statusEl.classList.toggle("is-error", Boolean(isError));
+    clearTimeout(statusTimer);
+    if (isError) {
+      return;
     }
     statusTimer = setTimeout(function () {
       statusEl.classList.remove("show");
     }, 1400);
   }
 
-  function save() {
-    var payload = {
-      enabled: state.enabled,
-      theme: state.theme,
-      accent: state.accent,
-      edges: state.edges
-    };
+  function update(payload) {
+    Object.assign(state, payload);
+    render();
     try {
       store.set(payload, function () {
         if (api && api.runtime && api.runtime.lastError) {
-          flash("Could not save");
+          flash("Could not save", true);
           return;
         }
         flash("Saved");
       });
     } catch (err) {
-      flash("Could not save");
+      flash("Could not save", true);
     }
   }
 
@@ -183,6 +179,7 @@
     btn.type = "button";
     btn.className = "theme";
     btn.dataset.theme = theme.id;
+    btn.dataset.mode = theme.mode;
     btn.setAttribute("aria-pressed", "false");
     btn.title = theme.name + (theme.mode === "light" ? " (light)" : " (dark)");
 
@@ -194,10 +191,7 @@
     btn.appendChild(name);
 
     btn.addEventListener("click", function () {
-      state.theme = theme.id;
-      state.enabled = true;
-      render();
-      save();
+      update({ theme: theme.id, enabled: true });
     });
 
     return btn;
@@ -216,9 +210,7 @@
       btn.style.backgroundColor = color;
     }
     btn.addEventListener("click", function () {
-      state.accent = isAuto ? null : color;
-      render();
-      save();
+      update({ accent: isAuto ? null : color });
     });
     return btn;
   }
@@ -237,9 +229,10 @@
     input.id = "accent-custom";
     input.setAttribute("aria-label", "Custom accent color");
     input.addEventListener("input", function () {
-      state.accent = input.value.toLowerCase();
-      render();
-      save();
+      renderPreview(I42.byId[state.theme], input.value);
+    });
+    input.addEventListener("change", function () {
+      update({ accent: input.value.toLowerCase() });
     });
 
     wrap.appendChild(plus);
@@ -247,9 +240,21 @@
     return wrap;
   }
 
+  function renderPreview(theme, accent) {
+    var color = accent || theme.palette.primary;
+    ["bg", "surface", "sidebar", "text", "muted", "border"].forEach(function (key) {
+      preview.style.setProperty("--preview-" + key, theme.palette[key]);
+    });
+    preview.style.setProperty("--preview-accent", color);
+    preview.style.setProperty("--preview-accent-text", I42.color.contrastText(color));
+    preview.style.setProperty("--preview-radius", state.edges === "square" ? "0px" : "8px");
+  }
+
   function render() {
-    document.body.classList.toggle("is-disabled", !state.enabled);
+    var theme = I42.byId[state.theme];
+    themeStatus.textContent = state.enabled ? theme.name + " enabled" : "Theme paused";
     enabledEl.checked = state.enabled;
+    renderPreview(theme, state.accent);
 
     Array.prototype.forEach.call(grid.children, function (card) {
       var active = card.dataset.theme === state.theme;
@@ -264,18 +269,17 @@
       var value = el.dataset.accent;
       var active = value === "" ? state.accent === null : value === state.accent;
       el.classList.toggle("is-active", active);
+      el.setAttribute("aria-pressed", String(active));
     });
 
     var custom = document.getElementById("accent-custom");
-    if (custom) {
-      var theme = I42.byId[state.theme] || I42.themes[0];
-      custom.value = state.accent || theme.palette.primary;
-    }
+    custom.value = state.accent || theme.palette.primary;
+    var hasCustomAccent = state.accent !== null && ACCENTS.indexOf(state.accent) === -1;
+    custom.parentElement.classList.toggle("is-active", hasCustomAccent);
+    custom.parentElement.style.setProperty("--custom-accent", custom.value);
 
     edgesEl.value = state.edges;
     layoutReset.disabled = state.edges === DEFAULTS.edges;
-
-    accentReset.disabled = state.accent === null;
   }
 
   /* ------------------------------------------------------------------ */
@@ -286,6 +290,20 @@
     grid.appendChild(buildCard(theme));
   });
 
+  filters.addEventListener("click", function (event) {
+    var filter = event.target.closest("button[data-mode]");
+    if (!filter) {
+      return;
+    }
+    var mode = filter.dataset.mode;
+    Array.prototype.forEach.call(filters.children, function (button) {
+      button.setAttribute("aria-pressed", String(button === filter));
+    });
+    Array.prototype.forEach.call(grid.children, function (card) {
+      card.hidden = mode !== "all" && card.dataset.mode !== mode;
+    });
+  });
+
   swatches.appendChild(buildSwatch(null, true));
   ACCENTS.forEach(function (color) {
     swatches.appendChild(buildSwatch(color, false));
@@ -293,31 +311,15 @@
   swatches.appendChild(buildCustomColor());
 
   enabledEl.addEventListener("change", function () {
-    state.enabled = enabledEl.checked;
-    render();
-    save();
+    update({ enabled: enabledEl.checked });
   });
 
-  accentReset.addEventListener("click", function () {
-    state.accent = null;
-    render();
-    save();
+  edgesEl.addEventListener("change", function () {
+    update({ edges: edgesEl.value });
   });
-
-  function bindLayout(select, key) {
-    select.addEventListener("change", function () {
-      state[key] = select.value;
-      render();
-      save();
-    });
-  }
-
-  bindLayout(edgesEl, "edges");
 
   layoutReset.addEventListener("click", function () {
-    state.edges = DEFAULTS.edges;
-    render();
-    save();
+    update({ edges: DEFAULTS.edges });
   });
 
   if (onChanged) {
@@ -345,14 +347,25 @@
     });
   }
 
-  try {
-    store.get(DEFAULTS, function (items) {
-      state = sanitize(items);
-      render();
-    });
-  } catch (err) {
+  function finishLoading(items) {
+    state = sanitize(items);
     render();
+    settings.disabled = false;
+    enabledEl.disabled = false;
   }
 
   render();
+  try {
+    store.get(DEFAULTS, function (items) {
+      if (api && api.runtime && api.runtime.lastError) {
+        finishLoading(state);
+        flash("Could not load settings", true);
+        return;
+      }
+      finishLoading(items);
+    });
+  } catch (err) {
+    finishLoading(state);
+    flash("Could not load settings", true);
+  }
 })();

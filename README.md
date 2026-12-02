@@ -21,13 +21,19 @@ including a minimal, game-inspired Arcade look.
   difficulty / group, a registration action and a **Quest details ›** link to
   the subject. No `LVL` badge.
   - The native Intranet star/favourite badges are hidden inside quest cards.
-  - When a row has no native register control, a real **Accept quest** link is
+  - When a row has no native register control, a **Register** link is
     appended to the project page, so every card has an action.
   - The original meta line is hidden, so XP/date/difficulty are not repeated
     twice on the same card.
   - V3 dashboard rows that only show a score do not contain XP; the badge is
     only drawn from a real `XP` / `points` value (never invented).
 - Project/subject detail pages and other pages keep their normal layout.
+- **Project Finder.** Open **Find projects** on My Projects or press
+  **Alt+Shift+P** to search the projects on the page by name. Use **Save**
+  and **Saved only** to keep a shortlist in this browser profile.
+- **Calendars.** Logtime shows daily totals when the calendar exposes session
+  durations. On event calendars, expand **Upcoming events in this view** and
+  select an event to open its original calendar entry.
 - **Consistent dark hover states.** Tailwind `hover:bg-*` utilities (used heavily
   by project cards) are overridden, so cards no longer flash white/grey.
 - **Flash-free first paint**: the active theme is cached in `localStorage` and
@@ -124,18 +130,18 @@ the selector lists in `src/base.css`.
 
 Known project routes are enhanced (`projects.intra.42.fr` list pages,
 `intra.42.fr/projects`, and `/projects` or `/users/<login>/projects` on profile
-hosts). Other pages are enhanced only when they look like a real project list
-(project-list containers or at least two project links outside the navigation).
-The dashboard/home root (`/`) is **always** excluded, even though it has a
-“Projects” widget. A Recommended card shown inside a project list is included.
+hosts). On the profile hosts, quest cards appear only on those project routes.
+Other hosts may use project-list containers or at least two project links
+outside navigation to detect a list. The home dashboard (`/`) is excluded.
+A Recommended card shown inside a project list is included.
 On those pages `content.js` turns each project into a game card. Project rows
 are matched individually; when a page wrapper and its rows both match, the
 deepest row wins, so the whole page never becomes one giant card. Navigation
 and sidebar items (including “In Progress”) are excluded. It never
 re-parents a node: the existing register control (`Register`, `Inscription`,
 `Join`, `Enroll`, `Accept`) keeps its DOM position and handlers and is restyled
-as **Accept quest**. When a row has no register control (for example a V3-style
-project link or a marks row), a real **Accept quest** link to the project page
+as **Register**. When a row has no register control (for example a V3-style
+project link), a **Register** link to the project page
 is appended. XP/`points` is read into a CSS custom property and drawn as a
 badge; duration, difficulty, group/solo, rank, score and relative date become
 an info line. The original metadata line is hidden once it has been copied into
@@ -266,12 +272,10 @@ python3 -m http.server 8080
 - **Project hover is still wrong** — the override lives in the "Hover variants"
   section of `src/base.css`. Include the page URL and the computed class list
   of the card when reporting it.
-- **A project on My Projects is not a game card** — add `?i42debug=1` (or
-  `&i42debug=1`) to the page URL. A small panel shows the detected host, path,
-  `route`/`detail` flags, card count and the first five candidate cards. Include
-  that panel in a screenshot, plus the page URL and the card's class list, then
-  add its container to `CARD_SELECTOR` or `PROJECT_HOST_SELECTOR` in
-  `src/content.js`.
+- **A calendar or project card is missing its styling** — add `?i42debug=1`
+  (or `&i42debug=1`) to the page URL. The yellow panel reports detected
+  calendar and project card counts. The console includes the detected route
+  and candidate card details.
 - **A card shows no XP badge** — the badge only appears when the card's text
   contains a real `XP`, `points` or `experience` value. Intra V3 marks rows only
   expose a score and a date, so there is nothing to show; a made-up value is

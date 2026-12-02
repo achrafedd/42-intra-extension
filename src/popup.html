@@ -12,44 +12,67 @@
         <img src="icons/icon48.png" alt="" width="38" height="38" />
         <div>
           <h1>Intra Themes</h1>
-          <p>Presets for intra.42.fr</p>
+          <p id="theme-status">Loading theme…</p>
         </div>
       </div>
       <label class="switch" title="Enable theme">
-        <input type="checkbox" id="enabled" aria-label="Enable theme" />
+        <input type="checkbox" id="enabled" role="switch" aria-label="Enable theme" disabled />
         <span class="slider"></span>
       </label>
     </header>
 
-    <section id="themes" class="grid" aria-label="Theme presets"></section>
+    <main>
+      <fieldset id="settings" disabled>
+        <div id="preview" class="preview" aria-hidden="true">
+          <div class="preview-sidebar"><span></span><span></span><span></span></div>
+          <div class="preview-page">
+            <div class="preview-heading">Projects</div>
+            <div class="preview-project">
+              <div><strong>Project overview</strong><small>42 Intranet</small></div>
+              <span class="preview-action">View project</span>
+            </div>
+          </div>
+        </div>
 
-    <section class="accent">
-      <div class="row">
-        <span class="label">Accent color</span>
-        <button type="button" id="accent-reset" class="link-btn">Auto</button>
-      </div>
-      <div class="swatches" id="swatches"></div>
-    </section>
+        <section class="presets" aria-labelledby="presets-label">
+          <div class="row">
+            <h2 id="presets-label" class="label">Presets</h2>
+            <div id="filters" class="filters" role="group" aria-label="Filter presets">
+              <button type="button" data-mode="all" aria-pressed="true">All</button>
+              <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+              <button type="button" data-mode="light" aria-pressed="false">Light</button>
+            </div>
+          </div>
+          <div id="themes" class="grid"></div>
+        </section>
 
-    <section class="layout" aria-label="Layout options">
-      <div class="row">
-        <span class="label">Layout</span>
-        <button type="button" id="layout-reset" class="link-btn">Reset</button>
-      </div>
-      <div class="layout-fields">
-        <label>
-          Edges
-          <select id="edges" aria-label="Corner style">
-            <option value="round">Round</option>
-            <option value="square">Square</option>
-          </select>
-        </label>
-        <p class="layout-note">Navigation: left sidebar (unchanged)</p>
-      </div>
-    </section>
+        <section class="accent">
+          <div class="row">
+            <h2 id="accent-label" class="label">Accent color</h2>
+          </div>
+          <div class="swatches" id="swatches" role="group" aria-labelledby="accent-label"></div>
+        </section>
+
+        <section class="layout" aria-label="Layout options">
+          <div class="row">
+            <h2 class="label">Layout</h2>
+            <button type="button" id="layout-reset" class="link-btn">Reset</button>
+          </div>
+          <div class="layout-fields">
+            <label>
+              Corners
+              <select id="edges">
+                <option value="round">Round</option>
+                <option value="square">Square</option>
+              </select>
+            </label>
+          </div>
+        </section>
+      </fieldset>
+    </main>
 
     <footer class="foot">
-      <span id="status" class="status" role="status" aria-live="polite">Saved</span>
+      <span id="status" class="status" role="status"></span>
       <a href="https://intra.42.fr" target="_blank" rel="noreferrer">Open intra &nearr;</a>
     </footer>
 

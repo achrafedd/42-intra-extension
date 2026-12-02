@@ -56,7 +56,10 @@
 
   /** Readable foreground for a given background. */
   function contrastText(hex) {
-    return luminance(hex) > 0.22 ? "#0a0a0a" : "#ffffff";
+    var adjustedLuminance = luminance(hex) + 0.05;
+    var blackContrast = adjustedLuminance / 0.05;
+    var whiteContrast = 1.05 / adjustedLuminance;
+    return blackContrast >= whiteContrast ? "#000000" : "#ffffff";
   }
 
   function isHex(value) {
@@ -501,7 +504,7 @@
   }
 
   root.I42 = {
-    version: "1.0.0",
+    version: "1.0.19",
     themes: themes,
     byId: byId,
     defaultTheme: "midnight",
